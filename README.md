@@ -1,323 +1,109 @@
-AI-Powered Customer Support Platform with Ticket Resolution Agent (Infosys-project):
-===============
-
-Milestone 1 - Frontend Common Components Development
-----------------------------------------------------
-
-### My Contribution
-
-For Milestone 1, I developed reusable React components for the AI Ticket Management System. The objective was to create common UI components that could be reused across Employee, Support, and Admin modules instead of implementing the same functionality repeatedly.
-
-I developed the following components:
-
-*   **Button** – Reusable button with Primary, Secondary, and Danger variants, along with click, disabled, and custom CSS support.
-    
-*   **Loader** – Displays a loading spinner with customizable loading text.
-    
-*   **Modal** – Reusable popup supporting dynamic content through children and multiple closing methods.
-    
-*   **Confirm Dialog** – Provides reusable Confirm and Cancel actions for operations such as deletion and logout.
-    
-*   **Navbar** – Displays application and user information and supports nested components.
-    
-*   **Notification Bell** – Displays notification count and handles large counts using 99+.
-    
-*   **Sidebar** – Dynamically renders navigation items using React Router NavLink.
-    
-*   **Ticket Card** – Displays ticket details such as title, category, priority, status, assignee, and creation date.
-    
-*   **Ticket Table** – Dynamically displays ticket records and handles empty data and row selection.
-    
-*   **Analytics Chart** – Created the reusable structure for displaying analytics data.
-    
-*   **Protected Route** – Implements authentication and role-based route protection with appropriate redirects and loading states.
-    
-
-### Technologies Used
-
-*   React.js
-    
-*   React Router DOM
-    
-*   JavaScript ES6+
-    
-*   JSX
-    
-*   Vite
-    
-
-### Concepts Applied
-
-*   Functional Components
-    
-*   Component Reusability
-    
-*   Props and Children Props
-    
-*   Conditional and Dynamic Rendering
-    
-*   Event Handling
-    
-*   React Router
-    
-*   Protected Routing
-    
-*   Role-Based Access Control
-    
-
-### Learning Outcome
-
-This milestone helped me understand reusable React architecture, component communication through props, dynamic rendering, routing, and protected access control.
-
-Milestone 2 - Backend ML Classification API Development
-=======================================================
-
-### My Contribution
-
-For Milestone 2, I worked on the backend API layer responsible for connecting the ticket classification functionality with the application. I implemented the FastAPI request/response structure and classification service for predicting ticket priority.
-
-The main components developed were:
-
-*   **Request and Response Schemas** – Defined structured data models for ticket classification requests and responses.
-    
-*   **Classification Route** – Implemented the API endpoint for receiving ticket title, description, and category and returning the classification result.
-    
-*   **Classifier Service** – Implemented the service responsible for loading the trained ML model and TF-IDF vectorizer, processing ticket text, predicting priority, and returning confidence.
-    
-*   **Fallback Classification** – Added a keyword-based heuristic mechanism that can provide a priority prediction when the ML model is unavailable or prediction fails.
-    
-
-The classification flow is:
-
-
-   Ticket Title + Description   
-            ↓  
-   FastAPI Classification API    
-            ↓  
-   ML Classifier        
-            ↓  
-   Priority + Category + Confidence   
-
-The classifier supports the priority levels:
-
-*   Critical
-    
-*   High
-    
-*   Medium
-    
-*   Low
-    
-
-### Technologies Used
-
-*   Python
-    
-*   FastAPI
-    
-*   Pydantic
-    
-*   Pickle
-    
-*   Scikit-learn ML model
-    
-*   TF-IDF Vectorizer
-    
-
-### Learning Outcome
-
-This milestone helped me understand backend API development, request/response validation, integrating machine learning models with APIs, error handling, and creating fallback mechanisms for reliable classification.
-
-Milestone 3 - Dataset Analysis and Text Preprocessing
-=====================================================
-
-### My Contribution
-
-For Milestone 3, I focused on understanding and preparing the dataset used for IT ticket priority classification. The dataset contains ticket titles, descriptions, and their corresponding priority labels.
-
-I organized the ML work into separate analysis and preprocessing sections to make the workflow easy to understand and reusable for future development.
-
-### Dataset Analysis
-
-I analyzed the dataset to understand:
-
-*   Number of records and columns
-    
-*   Column names and data types
-    
-*   Missing values
-    
-*   Duplicate records
-    
-*   Unique priority classes
-    
-*   Priority distribution
-    
-*   Ticket title and description lengths
-    
-*   Common words in ticket descriptions
-    
-*   Words associated with different priority levels
-    
-*   Sample tickets for each priority
-    
-
-I also created visualizations to understand the distribution and characteristics of the ticket data.
-
-### Text Preprocessing
-
-I prepared the ticket text for machine learning by:
-
-*   Combining ticket title and description
-    
-*   Converting text to lowercase
-    
-*   Removing unnecessary characters and numbers
-    
-*   Removing extra spaces
-    
-*   Creating a cleaned text field
-    
-
-The preprocessing workflow is:
-
-  Title + Description          
-  ↓  
-  Text Combination          
-  ↓  
-  Lowercase Conversion          
-  ↓  
-  Character Cleaning          
-  ↓  
-  Whitespace Cleaning          
-  ↓  
-  Clean Text   
-
-### Technologies Used
-
-*   Python
-    
-*   Pandas
-    
-*   Matplotlib
-    
-*   Regular Expressions
-    
-
-### Learning Outcome
-
-This milestone helped me understand dataset quality, exploratory data analysis, text characteristics, and the importance of preparing raw text before applying machine learning algorithms.
-
-Milestone 4 - ML Model Training, Evaluation and Prediction
-==========================================================
-
-### My Contribution
-
-For Milestone 4, I worked on developing and evaluating the machine learning model for automatic IT ticket priority classification.
-
-Instead of relying on a single algorithm, I designed the training workflow to compare multiple text-classification models and select the best-performing model based on evaluation metrics.
-
-### Model Development
-
-The ticket title and description are converted into numerical features using **TF-IDF Vectorization**.
-
-I trained and compared:
-
-*   Multinomial Naive Bayes
-    
-*   Logistic Regression
-    
-*   Linear Support Vector Machine (SVM)
-    
-
-The training workflow is:
-
-  Clean Ticket Text          
-  ↓  
-  TF-IDF Vectorization          
-  ↓  
-  Train/Test Split          
-  ↓  
-  Multiple ML Models          
-  ↓  
-  Model Evaluation          
-  ↓  
-  Best Model Selection   
-
-### Model Evaluation
-
-The models are compared using:
-
-*   Accuracy
-    
-*   Precision
-    
-*   Recall
-    
-*   F1-Score
-    
-*   Classification Report
-    
-*   Confusion Matrix
-    
-
-The best-performing model is selected based on the comparison results rather than assuming a particular algorithm in advance.
-
-### Model Artifacts
-
-The selected model and fitted TF-IDF vectorizer are saved as:
-
-   model.pkl  
-   vectorizer.pkl   
-
-These artifacts can then be loaded by the backend classification service.
-
-### Prediction Testing
-
-I created a separate prediction-testing script to load the saved model and vectorizer and test new, unseen support tickets.
-
-The prediction flow is:
-
-New Ticket      
-↓  
-Text Preprocessing      
-↓  
-TF-IDF Vectorizer      
-↓  
-Trained ML Model      
-↓  
-Predicted Priority      
-↓  
-Confidence Score   
-
-### Technologies Used
-
-*   Python
-    
-*   Pandas
-    
-*   Scikit-learn
-    
-*   TF-IDF
-    
-*   Multinomial Naive Bayes
-    
-*   Logistic Regression
-    
-*   Linear SVM
-    
-*   Pickle
-    
-*   Matplotlib
-    
-
-### Learning Outcome
-
-This milestone helped me understand the complete machine learning workflow from feature extraction and model training to model comparison, evaluation, model persistence, and prediction on new tickets. It also helped me understand how a trained ML model can be integrated into a backend API for real-time ticket classification.
-
-Overall Learning
-================
-
-Across these milestones, I gained practical experience in both frontend and backend development along with machine learning. I worked with reusable React components, API development using FastAPI, dataset analysis, text preprocessing, TF-IDF feature extraction, machine learning model training, evaluation, model persistence, and prediction testing.
-
-The overall system connects these components to provide an AI-based ticket management workflow that can automatically classify support tickets based on their content.
+
+# AI-SupportPilot
+
+> AI-powered IT Helpdesk & Ticket Management System  
+> React Frontend · Spring Boot 3 (Java 17) · FastAPI (Python) · PostgreSQL
+
+---
+
+## Architecture
+
+```
+┌─────────────────────────┐         ┌──────────────────────────┐
+│   React + Vite          │         │   Spring Boot 3 API      │
+│   (Port 5173 dev)       │──HTTP──▶│   (Port 5000)            │
+│   Tailwind + Recharts   │         │   JWT Auth · PostgreSQL  │
+└─────────────────────────┘         └────────────┬─────────────┘
+                                                  │ REST
+                                     ┌────────────▼─────────────┐
+                                     │   FastAPI AI Service     │
+                                     │   (Port 8000)            │
+                                     │   scikit-learn ML model  │
+                                     │   Priority Classifier    │
+                                     └──────────────────────────┘
+                                                  │
+                                     ┌────────────▼─────────────┐
+                                     │   PostgreSQL 16          │
+                                     │   (Port 5432)            │
+                                     └──────────────────────────┘
+```
+
+---
+
+## Quick Start (Docker Compose — Recommended)
+
+```bash
+# 1. Clone / extract the project
+cd AI-SUPPORTPILOT
+
+# 2. Copy env file
+cp .env.example .env
+
+# 3. Start everything (PostgreSQL + Python AI + Java API)
+cd backend
+docker compose up --build
+
+# 4. Start the frontend (separate terminal)
+npm install
+npm run dev
+```
+
+Frontend → http://localhost:5173  
+Java API → http://localhost:5000  
+Python AI → http://localhost:8000
+
+## Email integration (real SMTP)
+
+When the Java API is running with SMTP configured, **Send email reply** on a support ticket
+delivers a real message to the customer's inbox. The dashboard UI stays the same.
+
+1. Copy `.env.example` to `.env` and set:
+
+```env
+MAIL_ENABLED=true
+SMTP_HOST=smtp.gmail.com          # or your provider
+SMTP_PORT=587
+SMTP_USERNAME=your-email@gmail.com
+SMTP_PASSWORD=your-app-password   # Gmail: use an App Password
+SMTP_FROM=your-email@gmail.com
+VITE_API_URL=http://localhost:5050/api
+```
+
+2. Start PostgreSQL + Java API, then the frontend (`npm run dev`).
+3. Create a ticket from **Email Inbox** (paste a customer email), open **Resolve ticket**, write
+   a reply, and click **Send email reply**.
+
+Optional: set matching `EMAIL_API_KEY` and `VITE_EMAIL_API_KEY` to protect the send endpoint.
+
+If the backend is unreachable, replies are still saved in **demo mode** on the ticket timeline.
+
+## Demo email and AI workflows
+
+The frontend also works standalone with localStorage when the backend is not running:
+
+- Support agents can open **Email Inbox** and paste an incoming customer email to create a
+  ticket with the sender, subject, message, priority classification, and linked timeline.
+- On a support ticket, **Generate AI Reply** uses the existing knowledge base to create an
+  editable draft. The agent must review and approve it before sending.
+- The floating customer assistant answers common password, refund, access, and knowledge
+  base questions. When it is not confident, it directs the customer to create a ticket.
+
+---
+
+## Running Services Individually
+
+### PostgreSQL
+```bash
+docker run --name supportpilot-db \
+  -e POSTGRES_DB=supportpilot \
+  -e POSTGRES_USER=postgres \
+  -e POSTGRES_PASSWORD=postgres \
+  -p 5432:5432 -d postgres:16-alpine
+```
+
+### Python AI Service
+```bash
+cd backend/python-api
+pip install -r requirements.txt
+uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+```
